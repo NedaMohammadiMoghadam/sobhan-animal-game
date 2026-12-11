@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -6,67 +7,163 @@
   <meta name="theme-color" content="#7ec8f2" />
   <title>آماده‌ای سبحان کوچولو؟ | بازی صدای حیوانات</title>
   <meta name="description" content="بازی موزیکال و تعاملی صدای حیوانات برای سبحان کوچولو" />
+
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦁</text></svg>" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+
   <div class="sky" aria-hidden="true">
     <div class="sun"></div>
-    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
     <div class="hills"></div>
   </div>
 
   <!-- صفحه شروع -->
   <section id="start" class="screen active">
+
     <div class="start-card">
+
       <button id="startBtn" class="start-image-button" aria-label="شروع بازی">
-        <img src="img/start-screen.webp" alt="بازی موزیکال سبحان کوچولو؛ برای شروع بازی کلیک کن" />
+
+        <img
+          src="sobhan.jpg"
+          alt="عکس واقعی سبحان کوچولو"
+          onerror="this.alt='تصویر سبحان بارگذاری نشد';"
+        />
+
       </button>
-      <button id="creditsBtn" class="tiny-link">منابع صداها (برای بزرگترها)</button>
+
+      <button id="creditsBtn" class="tiny-link">
+        منابع صداها (برای بزرگترها)
+      </button>
+
     </div>
+
   </section>
 
   <!-- نقشه مراحل -->
   <section id="map" class="screen">
+
     <header class="bar">
-      <button class="icon-btn" data-go="start" aria-label="خانه">🏠</button>
-      <div class="bar-title">سفر به سرزمین حیوانات</div>
-      <button class="icon-btn music-toggle" aria-label="موسیقی">🎵</button>
+
+      <button class="icon-btn" data-go="start" aria-label="خانه">
+        🏠
+      </button>
+
+      <div class="bar-title">
+        سفر به سرزمین حیوانات
+      </div>
+
+      <button class="icon-btn music-toggle" aria-label="موسیقی">
+        🎵
+      </button>
+
     </header>
+
     <div id="levels" class="levels"></div>
+
   </section>
 
   <!-- صفحه بازی -->
   <section id="game" class="screen">
+
     <header class="bar">
-      <button class="icon-btn" id="backToMap" aria-label="نقشه">🗺️</button>
+
+      <button class="icon-btn" id="backToMap" aria-label="نقشه">
+        🗺️
+      </button>
+
       <div id="dots" class="dots"></div>
-      <button class="icon-btn music-toggle" aria-label="موسیقی">🎵</button>
+
+      <button class="icon-btn music-toggle" aria-label="موسیقی">
+        🎵
+      </button>
+
     </header>
+
     <div id="stage" class="stage"></div>
+
   </section>
 
-  <!-- صفحه برد -->
+  <!-- صفحه برنده شدن -->
   <section id="win" class="screen">
+
     <div class="win-card">
-      <div class="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
-      <img class="win-hero" src="img/sobhan.jpg" alt="" />
-      <h2 id="winTitle">آفرین سبحان!</h2>
-      <div class="win-actions">
-        <button class="big-btn round map" id="winMap" aria-label="نقشه">🗺️</button>
-        <button class="big-btn round next" id="winNext" aria-label="مرحله بعد"><span class="tri"></span></button>
+
+      <div class="stars">
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
       </div>
+
+      <img
+        class="win-hero"
+        src="sobhan.jpg"
+        alt="سبحان کوچولو"
+        onerror="this.style.display='none';"
+      />
+
+      <h2 id="winTitle">
+        آفرین سبحان!
+      </h2>
+
+      <div class="win-actions">
+
+        <button
+          class="big-btn round map"
+          id="winMap"
+          aria-label="نقشه"
+        >
+          🗺️
+        </button>
+
+        <button
+          class="big-btn round next"
+          id="winNext"
+          aria-label="مرحله بعد"
+        >
+          <span class="tri"></span>
+        </button>
+
+      </div>
+
     </div>
+
   </section>
 
+  <!-- منابع صداها -->
   <dialog id="credits">
+
     <h3>منابع صداها</h3>
-    <p>همه صداها ضبط واقعی حیوانات هستند و از <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ویکی‌مدیا کامانز</a> با مجوزهای آزاد آمده‌اند:</p>
+
+    <p>
+      همه صداها ضبط واقعی حیوانات هستند و از
+      <a
+        href="https://commons.wikimedia.org"
+        target="_blank"
+        rel="noopener"
+      >
+        ویکی‌مدیا کامانز
+      </a>
+      با مجوزهای آزاد آمده‌اند:
+    </p>
+
     <ul id="creditList"></ul>
-    <form method="dialog"><button class="ok">باشه</button></form>
+
+    <form method="dialog">
+      <button class="ok">باشه</button>
+    </form>
+
   </dialog>
 
   <div id="fx" aria-hidden="true"></div>
+
   <script src="game.js"></script>
+
 </body>
 </html>
